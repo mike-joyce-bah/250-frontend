@@ -16,6 +16,7 @@ import { Route as authLoginRouteImport } from './../routes/(auth)/login'
 import { Route as appUsersRouteImport } from './../routes/(app)/users'
 import { Route as appSettingsRouteImport } from './../routes/(app)/settings'
 import { Route as appReportsRouteImport } from './../routes/(app)/reports'
+import { Route as appPuzzleRouteImport } from './../routes/(app)/puzzle'
 import { Route as appDashboardRouteImport } from './../routes/(app)/dashboard'
 import { Route as appAnalyticsRouteImport } from './../routes/(app)/analytics'
 import { Route as appAboutRouteImport } from './../routes/(app)/about'
@@ -54,6 +55,11 @@ const appReportsRoute = appReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => appRouteRoute,
 } as any)
+const appPuzzleRoute = appPuzzleRouteImport.update({
+  id: '/puzzle',
+  path: '/puzzle',
+  getParentRoute: () => appRouteRoute,
+} as any)
 const appDashboardRoute = appDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof appAboutRoute
   '/analytics': typeof appAnalyticsRoute
   '/dashboard': typeof appDashboardRoute
+  '/puzzle': typeof appPuzzleRoute
   '/reports': typeof appReportsRoute
   '/settings': typeof appSettingsRoute
   '/users': typeof appUsersRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/about': typeof appAboutRoute
   '/analytics': typeof appAnalyticsRoute
   '/dashboard': typeof appDashboardRoute
+  '/puzzle': typeof appPuzzleRoute
   '/reports': typeof appReportsRoute
   '/settings': typeof appSettingsRoute
   '/users': typeof appUsersRoute
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/(app)/about': typeof appAboutRoute
   '/(app)/analytics': typeof appAnalyticsRoute
   '/(app)/dashboard': typeof appDashboardRoute
+  '/(app)/puzzle': typeof appPuzzleRoute
   '/(app)/reports': typeof appReportsRoute
   '/(app)/settings': typeof appSettingsRoute
   '/(app)/users': typeof appUsersRoute
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/analytics'
     | '/dashboard'
+    | '/puzzle'
     | '/reports'
     | '/settings'
     | '/users'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/analytics'
     | '/dashboard'
+    | '/puzzle'
     | '/reports'
     | '/settings'
     | '/users'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/(app)/about'
     | '/(app)/analytics'
     | '/(app)/dashboard'
+    | '/(app)/puzzle'
     | '/(app)/reports'
     | '/(app)/settings'
     | '/(app)/users'
@@ -199,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appReportsRouteImport
       parentRoute: typeof appRouteRoute
     }
+    '/(app)/puzzle': {
+      id: '/(app)/puzzle'
+      path: '/puzzle'
+      fullPath: '/puzzle'
+      preLoaderRoute: typeof appPuzzleRouteImport
+      parentRoute: typeof appRouteRoute
+    }
     '/(app)/dashboard': {
       id: '/(app)/dashboard'
       path: '/dashboard'
@@ -227,6 +246,7 @@ interface appRouteRouteChildren {
   appAboutRoute: typeof appAboutRoute
   appAnalyticsRoute: typeof appAnalyticsRoute
   appDashboardRoute: typeof appDashboardRoute
+  appPuzzleRoute: typeof appPuzzleRoute
   appReportsRoute: typeof appReportsRoute
   appSettingsRoute: typeof appSettingsRoute
   appUsersRoute: typeof appUsersRoute
@@ -237,6 +257,7 @@ const appRouteRouteChildren: appRouteRouteChildren = {
   appAboutRoute: appAboutRoute,
   appAnalyticsRoute: appAnalyticsRoute,
   appDashboardRoute: appDashboardRoute,
+  appPuzzleRoute: appPuzzleRoute,
   appReportsRoute: appReportsRoute,
   appSettingsRoute: appSettingsRoute,
   appUsersRoute: appUsersRoute,

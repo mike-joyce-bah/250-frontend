@@ -145,10 +145,10 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs}": [
-      "bunx eslint --max-warnings=0 --report-unused-disable-directives"
+      "eslint --max-warnings=0 --report-unused-disable-directives"
     ],
     "*": [
-      "bunx prettier --check --ignore-unknown"
+      "prettier --check --ignore-unknown"
     ]
   }
 }
