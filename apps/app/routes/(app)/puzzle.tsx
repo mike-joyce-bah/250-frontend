@@ -14,7 +14,7 @@ const IMG_H = ROWS * PIECE_H; // 480px
 
 // Gilbert Stuart's famous portrait of George Washington (public domain)
 const IMAGE_URL =
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg/360px-Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg";
+  "https://imgs.search.brave.com/-xhfVD2AodTNm1UmO1l1xhbWSwNWM5YrXTs6bLgm__M/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YmF0dGxlZmllbGRz/Lm9yZy9zaXRlcy9k/ZWZhdWx0L2ZpbGVz/L3N0eWxlcy9zcXVh/cmlzaF93ZWJwL3B1/YmxpYy9XYXNoaW5n/dG9uX0xhbnNkb3du/ZS5qcGcud2VicD9o/PTcyNmQzMjFhJml0/b2s9QTg1RW41UVA";
 
 interface PieceInfo {
   id: string;
